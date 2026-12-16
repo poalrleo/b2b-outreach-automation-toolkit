@@ -67,5 +67,49 @@ class DedupeByDomain(unittest.TestCase):
         self.assertEqual(len(rows), 2)
 
 
+class ReportAndValidation(unittest.TestCase):
+    def test_report_lists_removed_duplicates_with_reason(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            src = Path(tmp) / "leads.csv"
+            report = Path(tmp) / "removed.csv"
+            src.write_text("email,name\na@x.example,A\nA@x.example,A2\n",
+                           encoding="utf-8")
+            proc = subprocess.run(
+                [sys.executable, str(SCRIPT), str(src),
+                 "--report", str(report)],
+                capture_output=True, text=True)
+            self.assertEqual(proc.returncode, 0)
+            rows = list(csv.DictReader(io.StringIO(
+                report.read_text(encoding="utf-8"))))
+            self.assertEqual(len(rows), 1)
+            self.assertEqual(rows[0]["name"], "A2")
+            self.assertEqual(rows[0]["_removed_reason"], "duplicate")
+            self.assertEqual(rows[0]["_dedupe_key"], "a@x.example")
+
+    def test_invalid_counted_but_kept_by_default(self):
+        proc, rows = run("email,name\na@x.example,A\nnot-an-email,B\n,C\n")
+        self.assertEqual(proc.returncode, 0)
+        self.assertEqual(len(rows), 3)
+        self.assertIn("invalid=2", proc.stderr)
+
+    def test_drop_invalid_removes_and_reports_them(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            src = Path(tmp) / "leads.csv"
+            report = Path(tmp) / "removed.csv"
+            src.write_text("email,name\na@x.example,A\nbad@nodot,B\n,C\n",
+                           encoding="utf-8")
+            proc = subprocess.run(
+                [sys.executable, str(SCRIPT), str(src), "--drop-invalid",
+                 "--report", str(report)],
+                capture_output=True, text=True)
+            self.assertEqual(proc.returncode, 0)
+            kept = list(csv.DictReader(io.StringIO(proc.stdout)))
+            self.assertEqual([r["email"] for r in kept], ["a@x.example"])
+            removed = list(csv.DictReader(io.StringIO(
+                report.read_text(encoding="utf-8"))))
+            self.assertEqual([r["_removed_reason"] for r in removed],
+                             ["invalid_email", "invalid_email"])
+
+
 if __name__ == "__main__":
     unittest.main()
