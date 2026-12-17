@@ -19,6 +19,9 @@
   对方一回复即停止。
 - `templates/inquiry-followup.md` —— 可复用的跟进消息结构
   （无客户数据、无价格）。
+- `templates/reply-grading.md` —— 回复分级（热 / 温 / 冷 / 自动回复 /
+  找错人 / 退订 / 退信），分级后再拟回复。
+- `templates/sample-followup.md` —— 样品确认、运费、发货与收货后跟进话术。
 - `templates/lead-fields.md` —— 最小线索 CSV 字段定义，
   附可直接复制的 `templates/leads-template.csv`。
 - `templates/seo-checklist.md` —— 产品页发布前 SEO 检查清单。

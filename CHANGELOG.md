@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Reply-grading and sample follow-up templates (issue #2).
+
 - `csv_dedupe.py`: optional `--by domain` mode (one row per email domain).
 - Example lead file, unit tests, and CI workflow.
 - Lead-field schema, first-touch email structure, and follow-up cadence

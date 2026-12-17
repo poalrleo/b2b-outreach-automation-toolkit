@@ -22,6 +22,10 @@ independent-site SEO checklists.
   that stops on any reply.
 - `templates/inquiry-followup.md` — reusable follow-up message structures
   (no customer data, no pricing).
+- `templates/reply-grading.md` — grade inbound replies (hot / warm /
+  cold / auto-reply / wrong contact / opt-out / bounce) before drafting.
+- `templates/sample-followup.md` — sample confirmation, freight,
+  shipping, and post-delivery follow-up messages.
 - `templates/lead-fields.md` — a minimal lead CSV schema, with
   `templates/leads-template.csv` to copy.
 - `templates/seo-checklist.md` — pre-publish SEO checklist for product pages.
