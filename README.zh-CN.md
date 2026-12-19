@@ -14,6 +14,7 @@
 
 - `docs/workflow.md` —— 人在回路的工作流：收集、分类、起草、
   人工批准、发送、记录、跟进。
+- `docs/faq.md` —— 日常怎么用、数据放在哪、为什么没有发送器。
 - `templates/first-touch-email.md` —— 首封开发信结构，附发送前检查清单。
 - `templates/follow-up-cadence.md` —— 第 0 / 3 / 10 天的跟进节奏，
   对方一回复即停止。
@@ -27,6 +28,8 @@
 - `templates/seo-checklist.md` —— 产品页发布前 SEO 检查清单。
 - `scripts/csv_dedupe.py` —— 按邮箱地址对线索 CSV 去重，
   或用 `--by domain` 按邮箱域名去重，附 dry-run 报告。
+- `scripts/lead_check.py` —— 报告缺邮箱、缺国家和跟进已过期的行，
+  只报告不修改。
 - `examples/leads.csv` —— 虚构的示例数据，可直接试跑脚本。
 
 ## 原则
@@ -55,6 +58,11 @@ python3 scripts/csv_dedupe.py examples/leads.csv --dry-run
 
 python3 scripts/csv_dedupe.py examples/leads.csv --by domain --dry-run
 # total=5 kept=3 duplicates=2
+
+python3 scripts/lead_check.py examples/leads.csv --today 2026-12-21
+# line 2 (Acme Trading / Alice Example): overdue_follow_up
+# line 3 (Acme Trading / Alice Example): overdue_follow_up
+# line 6 (No Email Co / Dan Example): missing_email
 ```
 
 运行测试：`python3 -m unittest discover tests`。

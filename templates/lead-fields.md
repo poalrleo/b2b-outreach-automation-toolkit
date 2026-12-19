@@ -17,7 +17,9 @@ data in your CRM — never commit it to a public repository.
 Notes:
 
 - One row per contact. Use `scripts/csv_dedupe.py` before importing a
-  merged list so nobody gets emailed twice.
+  merged list so nobody gets emailed twice, and
+  `scripts/lead_check.py` to catch missing emails/countries and
+  overdue follow-ups before a follow-up round.
 - `source` matters: only contact people through channels where reaching
   out is appropriate, and honour opt-outs immediately.
 - Keep a daily sending cap and spacing between messages; see

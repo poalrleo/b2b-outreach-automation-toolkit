@@ -16,6 +16,8 @@ independent-site SEO checklists.
 
 - `docs/workflow.md` — the human-in-the-loop workflow: collect, classify,
   draft, human approval, send, log, follow up.
+- `docs/faq.md` — how the toolkit is used day to day, where data lives,
+  and why there is no sender.
 - `templates/first-touch-email.md` — first-touch email structure with a
   pre-send checklist.
 - `templates/follow-up-cadence.md` — a day 0 / 3 / 10 follow-up rhythm
@@ -31,6 +33,8 @@ independent-site SEO checklists.
 - `templates/seo-checklist.md` — pre-publish SEO checklist for product pages.
 - `scripts/csv_dedupe.py` — deduplicate a lead CSV by email address, or
   by email domain with `--by domain`, with a dry-run report.
+- `scripts/lead_check.py` — report rows missing an email or country and
+  follow-ups whose date has passed; changes nothing.
 - `examples/leads.csv` — fictional sample data to try the script on.
 
 ## Principles
@@ -63,6 +67,11 @@ python3 scripts/csv_dedupe.py examples/leads.csv --dry-run
 
 python3 scripts/csv_dedupe.py examples/leads.csv --by domain --dry-run
 # total=5 kept=3 duplicates=2
+
+python3 scripts/lead_check.py examples/leads.csv --today 2026-12-21
+# line 2 (Acme Trading / Alice Example): overdue_follow_up
+# line 3 (Acme Trading / Alice Example): overdue_follow_up
+# line 6 (No Email Co / Dan Example): missing_email
 ```
 
 Run the tests with `python3 -m unittest discover tests`.

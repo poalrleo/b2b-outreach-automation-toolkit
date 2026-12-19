@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- `lead_check.py`: report rows missing an email or country, invalid
+  email syntax, and overdue or unparseable next-follow-up dates.
+  Report only; exit 1 when problems are found. (issue #3)
+- FAQ (`docs/faq.md`): day-to-day use, where data lives, and why
+  there is no sender. (issue #3)
+
 ## 0.2.0 — 2026-12-18
 
 - `csv_dedupe.py`: `--report` export listing removed duplicate rows with
