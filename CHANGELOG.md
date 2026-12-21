@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.3.0 — 2026-12-21
 
 - `lead_check.py`: report rows missing an email or country, invalid
   email syntax, and overdue or unparseable next-follow-up dates.
